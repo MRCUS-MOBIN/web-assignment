@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Food App</title>
+<style>
+body{font-family:sans-serif}
+.hidden{display:none}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="loginBox">
+<input id="email" placeholder="Email">
+<input id="pass" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+</div>
+
+<!-- MAIN -->
+<div id="app" class="hidden">
+<h2>Food Menu</h2>
+<div id="menu"></div>
+<button onclick="showCart()">Cart (<span id="count">0</span>)</button>
+</div>
+
+<!-- CART -->
+<div id="cartPage" class="hidden">
+<h3>Your Cart</h3>
+<div id="cart"></div>
+</div>
+
+<script>
+
+function login(){
+const e = document.getElementById("email").value;
+const p = document.getElementById("pass").value;
+
+if(e && p.length >= 6){
+document.getElementById("loginBox").style.display = "none";
+document.getElementById("app").classList.remove("hidden");
+}else{
+alert("Invalid");
+}
+}
+
+const items = [
+{name:"Dosai",price:100},
+{name:"Parotta",price:50}
+];
+
+function render(){
+document.getElementById("menu").innerHTML =
+items.map(i =>
+`<p>${i.name} ₹${i.price}
+<button onclick="add('${i.name}',${i.price})">Add</button></p>`
+).join('');
+}
+render();
+
+let cartData = [];
+
+function add(name,price){
+let item = cartData.find(x => x.name === name);
+
+if(item){
+item.qty++;
+}else{
+cartData.push({name,price,qty:1});
+}
+update();
+}
+
+function update(){
+document.getElementById("count").textContent =
+cartData.reduce((a,b)=>a+b.qty,0);
+}
+
+function showCart(){
+document.getElementById("cartPage").classList.remove("hidden");
+
+document.getElementById("cart").innerHTML =
+cartData.map(i =>
+`<p>${i.name} x${i.qty} = ₹${i.qty*i.price}</p>`
+).join('');
+}
+
+</script>
+
+</body>
+</html>
